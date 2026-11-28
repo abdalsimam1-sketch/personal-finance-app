@@ -1,4 +1,3 @@
-import type { AxiosError } from "axios";
 import { api } from "../api/api";
 import type { ApiResponse } from "../types/ApiResponse";
 import type { PotType, AddEditPotType } from "../types/PotType";

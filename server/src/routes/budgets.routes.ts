@@ -1,0 +1,13 @@
+import { Router } from "express";
+export const budgetsRouter = Router();
+import * as budgetsControllers from "../controllers/budgets.controllers.js";
+import { auth } from "../middleware/auth.middleware.js";
+
+budgetsRouter.use(auth);
+
+//add budget
+budgetsRouter.post("/", budgetsControllers.addBudget);
+//get budgets with the latest 3
+//edit budgets
+//delete budgets
+//summary

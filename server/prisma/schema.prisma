@@ -29,6 +29,7 @@ model User {
   updatedAt                      DateTime      @updatedAt
   transactions                   Transaction[]
   pots                           Pot[]
+  budgets                        Budget[]
 }
 
 model Transaction {
@@ -59,6 +60,18 @@ model Pot {
   @@unique([userId, name])
 }
 
+model Budget {
+  id       String   @id @default(uuid())
+  category CATEGORY
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  max      Decimal  @db.Decimal(12, 2)
+  color    COLOR
+
+  @@unique([userId, category])
+  @@unique([userId, color])
+}
+
 enum TYPE {
   addition
   withdrawal
@@ -75,6 +88,19 @@ enum CATEGORY {
   lifestyle
   shopping
   general
+}
+
+enum COLOR {
+  green
+  cyan
+  navy
+  peach
+  red
+  purple
+  brown
+  magenta
+  blue
+  gold
 }
 
 enum PROVIDER {

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import type { BudgetType } from "../types/BudgetType";
 import type { TransactionType } from "../types/TransactionType";
 import { formatDate } from "../utils/formatDate";
+import { formatCategory } from "../utils/formatCategory";
 
 export const BudgetCard = ({
   budget,
@@ -19,18 +20,20 @@ export const BudgetCard = ({
       <section className="flex justify-between">
         <div className="flex items-center gap-3">
           <div
-            className="h-[1rem] w-[1rem] bg-green rounded-full"
+            className="h-[1rem] w-[1rem]  rounded-full"
             style={{
               backgroundColor: `var(--color-${budget.color})`,
             }}
           ></div>
-          <h1 className="text-heading capitalize">{budget.category}</h1>
+          <h1 className="text-heading capitalize">
+            {formatCategory(budget.category)}
+          </h1>
         </div>
         <img src={dots} alt="dots icon" className="w-[1rem]" />
       </section>
       <section>
         <p className="text-captions text-gray-500">
-          Maximum of ₦ {Number(5000).toLocaleString()}
+          Maximum of ₦ {Number(budget.max).toLocaleString()}
         </p>
       </section>
 
@@ -45,7 +48,12 @@ export const BudgetCard = ({
 
       <section className="grid grid-cols-2">
         <section className="flex items-center gap-3">
-          <div className="bg-green h-[2rem] w-[0.3rem] rounded"></div>
+          <div
+            className=" h-[2rem] w-[0.3rem] rounded"
+            style={{
+              backgroundColor: `var(--color-${budget.color})`,
+            }}
+          ></div>
           <div>
             <p className="text-captions text-gray-500">Spent</p>
             <p

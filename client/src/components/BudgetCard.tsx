@@ -69,18 +69,21 @@ export const BudgetCard = ({
 
       <section className="p-5 bg-beige-100 min-h-[10rem]">
         {transactions.length > 0 && (
-          <div className="flex justify-between items-center ">
-            <h2 className="text-subheading">Latest Spending</h2>
-            <Link
-              to="/transactions"
-              className="flex gap-3 text-captions items-center"
-            >
-              <span className="text-gray-500">See All</span>{" "}
-              <img src={caretRight} alt="" />
-            </Link>
-          </div>
+          <>
+            <div className="flex justify-between items-center ">
+              <h2 className="text-subheading">Latest Spending</h2>
+              <Link
+                to="/transactions"
+                className="flex gap-3 text-captions items-center"
+              >
+                <span className="text-gray-500">See All</span>{" "}
+                <img src={caretRight} alt="" />
+              </Link>
+            </div>
+            <div className="border-b border-gray-300"></div>
+          </>
         )}
-        <div className="border-b border-gray-300"></div>
+
         {transactions?.length === 0 && (
           <div className="text-captions text-gray-500 flex justify-center items-center h-[10rem]">
             <p>No transactions found, please add a few</p>

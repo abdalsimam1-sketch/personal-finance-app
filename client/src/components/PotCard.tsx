@@ -77,7 +77,12 @@ export const PotCard = ({
       </section>
 
       <section>
-        <PercentageBar percentage={percentage} color={color} />
+        <PercentageBar
+          percentage={percentage}
+          color={color}
+          containerHeight={5}
+          innerHeight={5}
+        />
       </section>
 
       <section className="text-captions text-gray-500 flex justify-between">

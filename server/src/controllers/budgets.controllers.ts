@@ -19,3 +19,16 @@ export const addBudget = async (req: Request, res: Response) => {
     },
   });
 };
+
+export const getBudgets = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const budgets = await budgetsServices.getBudgetsService(userId);
+
+  res.status(200).json({
+    success: true,
+    message: "Budgets found",
+    data: {
+      budgets,
+    },
+  });
+};

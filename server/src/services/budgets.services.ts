@@ -37,3 +37,45 @@ export const addBudgetService = async (
   });
   return budget;
 };
+
+export const getBudgetsService = async (userId: string) => {
+  const existingBudgets = await prisma.budget.findMany({
+    where: {
+      userId,
+    },
+  });
+
+  if (existingBudgets.length === 0) {
+    return [];
+  }
+  const budgets = [];
+
+  for (let i = 0; i < existingBudgets.length; i++) {
+    const budget = existingBudgets[i]!;
+    const transactions = await prisma.transaction.findMany({
+      where: {
+        category: budget.category,
+        userId,
+        type: "withdrawal",
+      },
+      take: 3,
+      orderBy: {
+        date: "desc",
+      },
+    });
+
+    const spentResult = await prisma.transaction.aggregate({
+      where: {
+        category: budget.category,
+        userId,
+        type: "withdrawal",
+      },
+      _sum: { amount: true },
+    });
+
+    const spent = Number(spentResult._sum.amount ?? 0);
+    const remaining = Math.max(Number(budget.max) - spent, 0);
+    budgets.push({ ...budget, transactions, spent, remaining });
+  }
+  return budgets;
+};

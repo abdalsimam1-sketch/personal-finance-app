@@ -32,3 +32,27 @@ export const getBudgets = async (req: Request, res: Response) => {
     },
   });
 };
+
+export const editBudget = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const budgetId = req.params.id as string;
+
+  const { success, data, error } = budgetSchema.safeParse(req.body);
+  if (!success) {
+    throw new BadRequest(error.issues[0]?.message);
+  }
+
+  const budget = await budgetsServices.editBudgetService(
+    userId,
+    budgetId,
+    data,
+  );
+
+  res.status(200).json({
+    success: true,
+    message: "Budget edited successfully",
+    data: {
+      budget,
+    },
+  });
+};

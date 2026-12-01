@@ -1,6 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import type { CATEGORY, COLOR } from "../generated/prisma/enums.js";
-import { Conflict } from "../errors/errors.js";
+import { Conflict, NotFound } from "../errors/errors.js";
 
 export const addBudgetService = async (
   userId: string,
@@ -43,6 +43,9 @@ export const getBudgetsService = async (userId: string) => {
     where: {
       userId,
     },
+    orderBy: {
+      createdAt: "desc",
+    },
   });
 
   if (existingBudgets.length === 0) {
@@ -60,7 +63,7 @@ export const getBudgetsService = async (userId: string) => {
       },
       take: 3,
       orderBy: {
-        date: "desc",
+        createdAt: "desc",
       },
     });
 
@@ -78,4 +81,56 @@ export const getBudgetsService = async (userId: string) => {
     budgets.push({ ...budget, transactions, spent, remaining });
   }
   return budgets;
+};
+
+export const editBudgetService = async (
+  userId: string,
+  budgetId: string,
+  {
+    color,
+    category,
+    max,
+  }: {
+    color: COLOR;
+    category: CATEGORY;
+    max: number;
+  },
+) => {
+  const existingBudget = await prisma.budget.findFirst({
+    where: {
+      userId,
+      id: budgetId,
+    },
+  });
+  if (!existingBudget) {
+    throw new NotFound();
+  }
+
+  const checkDuplicateBudget = await prisma.budget.findFirst({
+    where: {
+      userId,
+      NOT: { id: budgetId },
+      OR: [{ color }, { category }],
+    },
+  });
+  if (checkDuplicateBudget) {
+    if (checkDuplicateBudget.category === category) {
+      throw new Conflict("A budget in this category already exists");
+    }
+    if (checkDuplicateBudget.color === color) {
+      throw new Conflict("A budget with this color already exists");
+    }
+  }
+
+  const budget = await prisma.budget.update({
+    where: {
+      id: budgetId,
+    },
+    data: {
+      max,
+      color,
+      category,
+    },
+  });
+  return budget;
 };

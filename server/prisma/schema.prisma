@@ -61,12 +61,13 @@ model Pot {
 }
 
 model Budget {
-  id       String   @id @default(uuid())
-  category CATEGORY
-  userId   String
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  max      Decimal  @db.Decimal(12, 2)
-  color    COLOR
+  id        String   @id @default(uuid())
+  category  CATEGORY
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  max       Decimal  @db.Decimal(12, 2)
+  color     COLOR
+  createdAt DateTime @default(now())
 
   @@unique([userId, category])
   @@unique([userId, color])

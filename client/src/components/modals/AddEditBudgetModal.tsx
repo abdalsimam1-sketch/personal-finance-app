@@ -50,9 +50,6 @@ export const AddEditBudgetModal = ({
   } = useForm<BudgetFormType>({ defaultValues });
   const { addBudgetMutation } = useAddBudget();
   const { editBudgetMutation } = useEditBudget();
-  if (!selectedBudget) {
-    return;
-  }
 
   const onSubmit = (budgetForm: BudgetFormType) => {
     if (mode === "add") {
@@ -65,6 +62,9 @@ export const AddEditBudgetModal = ({
         },
       });
     } else {
+      if (!selectedBudget) {
+        return;
+      }
       editBudgetMutation.mutate(
         {
           payload: budgetForm,

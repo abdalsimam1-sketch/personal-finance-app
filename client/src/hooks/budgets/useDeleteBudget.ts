@@ -16,6 +16,7 @@ export const useDeleteBudget = () => {
     onSuccess: () => {
       toast.success("Budget deleted");
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["summary"] });
     },
     onError: (error) => {
       toast.error(error?.response?.data?.message || "Something went wrong");

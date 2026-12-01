@@ -6,7 +6,7 @@ import type { AxiosError } from "axios";
 import toast from "react-hot-toast";
 
 export const useEditBudget = () => {
-  const queryCLient = useQueryClient();
+  const queryClient = useQueryClient();
   const editBudgetMutation = useMutation<
     ApiResponse<{ budget: BudgetType }>,
     AxiosError<ApiResponse>,
@@ -18,7 +18,8 @@ export const useEditBudget = () => {
     mutationFn: ({ payload, id }) => editBudget(payload, id),
     onSuccess: () => {
       toast.success("Budget edited");
-      queryCLient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["summary"] });
     },
     onError: (error) => {
       toast.error(error?.response?.data?.message || "Something went wrong");

@@ -15,3 +15,14 @@ export type BudgetFormType = {
   category: string;
   color: string;
 };
+
+export type SummaryType = {
+  totalSpent: number;
+  totalMax: number;
+  budgets: {
+    category: string;
+    color: string;
+    max: number;
+    spent: number;
+  }[];
+};

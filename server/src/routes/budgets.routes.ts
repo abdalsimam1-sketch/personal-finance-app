@@ -9,8 +9,9 @@ budgetsRouter.use(auth);
 budgetsRouter.post("/", budgetsControllers.addBudget);
 //get budgets with the latest 3 transactions
 budgetsRouter.get("/", budgetsControllers.getBudgets);
+//summary
+budgetsRouter.get("/summary", budgetsControllers.summary);
 //edit budgets
 budgetsRouter.patch("/:id", budgetsControllers.editBudget);
 //delete budgets
 budgetsRouter.delete("/:id", budgetsControllers.deleteBudget);
-//summary

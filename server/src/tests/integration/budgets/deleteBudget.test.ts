@@ -51,7 +51,7 @@ let userTwo: any;
 const agent = request.agent(app);
 const agent1 = request.agent(app);
 
-describe("PATCH /api/v1/budgets", () => {
+describe("DELETE /api/v1/budgets/:id", () => {
   beforeAll(async () => {
     await prisma.budget.deleteMany();
     await prisma.user.deleteMany();

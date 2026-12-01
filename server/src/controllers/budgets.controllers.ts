@@ -71,3 +71,19 @@ export const deleteBudget = async (req: Request, res: Response) => {
     },
   });
 };
+
+export const summary = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const { totalSpent, totalMax, budgets } =
+    await budgetsServices.summaryService(userId);
+
+  res.status(200).json({
+    success: true,
+    message: "Summary found",
+    data: {
+      totalMax,
+      totalSpent,
+      budgets,
+    },
+  });
+};

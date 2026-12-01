@@ -13,18 +13,21 @@ export const BudgetCard = ({
   budget,
   transactions,
   onEdit,
+  onDelete,
 }: {
   budget: BudgetType;
   transactions: TransactionType[];
   onEdit: () => void;
+  onDelete: () => void;
 }) => {
   const percentage = (Number(budget.spent) / Number(budget.max)) * 100;
   const [actionsOpen, setActionsOpen] = useState(false);
+
   const toggleActions = () => {
     setActionsOpen((current) => !current);
   };
   return (
-    <div className="w-full border border-gray-300 rounded p-5 flex flex-col gap-3 bg-white">
+    <div className="w-full shadow rounded p-5 flex flex-col gap-3 bg-white ">
       <section className="flex justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -50,6 +53,10 @@ export const BudgetCard = ({
               feature="budget"
               onEdit={() => {
                 onEdit();
+                setActionsOpen(false);
+              }}
+              onDelete={() => {
+                onDelete();
                 setActionsOpen(false);
               }}
             />
@@ -100,7 +107,7 @@ export const BudgetCard = ({
         </section>
       </section>
 
-      <section className="p-5 bg-beige-100 min-h-[10rem]">
+      <section className="p-5 bg-beige-100 min-h-[15rem] rounded">
         {transactions.length > 0 && (
           <>
             <div className="flex justify-between items-center ">
@@ -126,7 +133,7 @@ export const BudgetCard = ({
         {transactions?.map((item) => (
           <div
             key={item.id}
-            className="pb-3 border-b border-gray-300 text-captions flex justify-between items-center"
+            className="p-3 border-b border-gray-300 text-captions flex justify-between items-center"
           >
             <div>
               <p className="font-bold">{item.name}</p>
@@ -135,7 +142,7 @@ export const BudgetCard = ({
               <p className="font-bold text-red">
                 -₦{Number(item.amount).toLocaleString()}
               </p>
-              <p className="">{formatDate(item.date)}</p>
+              <p className="text-gray-500">{formatDate(item.date)}</p>
             </div>
           </div>
         ))}

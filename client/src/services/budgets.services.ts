@@ -23,3 +23,10 @@ export const editBudget = async (payload: BudgetFormType, id: string) => {
   );
   return response.data;
 };
+
+export const deleteBudget = async (id: string) => {
+  const response = await api.delete<ApiResponse<{ budget: BudgetType }>>(
+    `/budgets/${id}`,
+  );
+  return response.data;
+};

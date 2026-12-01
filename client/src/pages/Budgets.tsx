@@ -5,17 +5,22 @@ import { BudgetSkeleton } from "../components/BudgetSkeleton";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { AddEditBudgetModal } from "../components/modals/AddEditBudgetModal";
 import { useState } from "react";
+import { DeleteModal } from "../components/modals/DeleteModal";
+import { useDeleteBudget } from "../hooks/budgets/useDeleteBudget";
 
 export const Budgets = () => {
   const { getBudgetsQuery } = useGetBudgets();
   const budgets = getBudgetsQuery.data?.data?.budgets;
   const [addEditBudgetModalOpen, setAddEditBudgetModalOpen] = useState(false);
   const [mode, setMode] = useState<"add" | "edit">("add");
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const takenCategories = new Set(budgets?.map((item) => item.category));
   const takenColors = new Set(budgets?.map((item) => item.color));
 
   const [selectedBudget, setSelectedBudget] = useState<BudgetType | null>(null);
+
+  const { deleteBudgetMutation } = useDeleteBudget();
 
   return (
     <div className="p-5 flex flex-col gap-5">
@@ -62,6 +67,10 @@ export const Budgets = () => {
                     setAddEditBudgetModalOpen(true);
                     setSelectedBudget(item);
                   }}
+                  onDelete={() => {
+                    setDeleteOpen(true);
+                    setSelectedBudget(item);
+                  }}
                 />
               </div>
             ))
@@ -77,6 +86,28 @@ export const Budgets = () => {
           modalOpen={addEditBudgetModalOpen}
           closeModal={() => {
             setAddEditBudgetModalOpen(false);
+          }}
+        />
+      )}
+
+      {deleteOpen && (
+        <DeleteModal
+          deleteModalOpen={deleteOpen}
+          closeDeleteModal={() => setDeleteOpen(false)}
+          feature="budget"
+          buttonDisabled={deleteBudgetMutation.isPending}
+          deleteFunction={() => {
+            if (!selectedBudget) {
+              return;
+            }
+            deleteBudgetMutation.mutate(selectedBudget.id, {
+              onSuccess: () => {
+                setDeleteOpen(false);
+              },
+              onError: () => {
+                setDeleteOpen(false);
+              },
+            });
           }}
         />
       )}

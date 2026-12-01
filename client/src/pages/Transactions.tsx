@@ -45,8 +45,8 @@ export const Transactions = () => {
   };
 
   return (
-    <div className="p-5 w-full">
-      <div className="flex justify-between items-center mb-5 ">
+    <div className="px-5 flex flex-col gap-5 w-full">
+      <div className="flex justify-between items-center ">
         <h1 className="text-heading">Transactions</h1>
         <button
           className="bg-grey-900 p-1 px-3 text-white rounded cursor-pointer"
@@ -59,7 +59,7 @@ export const Transactions = () => {
           + Add transaction
         </button>
       </div>
-      <div className="bg-white  p-5 rounded flex flex-col gap-5 md:min-h-[50rem] mb-20 md:mb-0 shadow">
+      <div className="bg-white  p-5 rounded flex flex-col gap-5 min-h-[30rem]  md:min-h-[50rem]  shadow">
         <div className="flex gap-5 items-center">
           <div className="relative flex-1 max-w-80">
             <input

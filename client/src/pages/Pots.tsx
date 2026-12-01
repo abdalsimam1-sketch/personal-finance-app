@@ -17,7 +17,7 @@ export const Pots = () => {
   const [selectedPot, setSelectedPot] = useState<PotType | null>(null);
 
   return (
-    <div className="p-5 flex flex-col gap-5 pb-20">
+    <div className="px-5 flex flex-col gap-5 ">
       <section className="flex justify-between">
         <h1 className="text-heading">Pots</h1>
         <button

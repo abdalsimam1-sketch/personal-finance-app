@@ -1,10 +1,10 @@
-import { app } from "../../app.js";
+import { app } from "../../../app.js";
 import { describe, test, expect, vi, beforeEach, afterAll } from "vitest";
-import { prisma } from "../../lib/prisma.js";
+import { prisma } from "../../../lib/prisma.js";
 import request from "supertest";
-import { sendVerificationEmail } from "../../utils/verificationEmail.js";
+import { sendVerificationEmail } from "../../../utils/verificationEmail.js";
 
-vi.mock("../../utils/verificationEmail.js", () => ({
+vi.mock("../../../utils/verificationEmail.js", () => ({
   sendVerificationEmail: vi.fn(),
 }));
 

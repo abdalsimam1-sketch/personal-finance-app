@@ -1,7 +1,7 @@
-import { app } from "../../app.js";
-import { prisma } from "../../lib/prisma.js";
+import { app } from "../../../app.js";
+import { prisma } from "../../../lib/prisma.js";
 import request from "supertest";
-import { hashPassword } from "../../utils/hashPassword.js";
+import { hashPassword } from "../../../utils/hashPassword.js";
 import {
   afterAll,
   beforeAll,

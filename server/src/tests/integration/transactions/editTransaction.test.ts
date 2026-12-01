@@ -1,15 +1,15 @@
-import { app } from "../../app.js";
-import { prisma } from "../../lib/prisma.js";
+import { app } from "../../../app.js";
+import { prisma } from "../../../lib/prisma.js";
 import { test, describe, expect, afterAll, beforeAll } from "vitest";
 import request from "supertest";
-import { hashPassword } from "../../utils/hashPassword.js";
+import { hashPassword } from "../../../utils/hashPassword.js";
 
 const password = "Edittransaction123$#";
 
 const validUser = {
   id: "validuserid",
-  name: "Delete transaction user",
-  email: "deletetransaction@gmail.com",
+  name: "Edit transaction user",
+  email: "edittransaction@gmail.com",
   password: await hashPassword(password),
   isVerified: true,
 };
@@ -47,7 +47,7 @@ let newUser: any;
 
 const agent = request.agent(app);
 
-describe("DELETE /api/v1/transactions/:id", () => {
+describe("PATCH /api/v1/transactions/:id", () => {
   beforeAll(async () => {
     await prisma.user.deleteMany();
 
@@ -78,27 +78,35 @@ describe("DELETE /api/v1/transactions/:id", () => {
     await prisma.$disconnect();
   });
 
-  test("deletes a valid transaction", async () => {
-    const res = await agent.delete(
-      `/api/v1/transactions/${validTransaction.id}`,
-    );
+  test("edits a valid transaction", async () => {
+    const res = await agent
+      .patch(`/api/v1/transactions/${validTransaction.id}`)
+      .send({ ...validTransaction, amount: 1000 });
 
+    const updated = await prisma.transaction.findUnique({
+      where: { id: validTransaction.id },
+    });
     expect(res.status).toBe(200);
+    expect(updated?.amount.toNumber()).toBe(1000);
   });
 
   test("rejects logged out user", async () => {
-    const res = await request(app).delete(
-      `/api/v1/transactions/${validTransaction.id}`,
-    );
+    const res = await request(app)
+      .patch(`/api/v1/transactions/${validTransaction.id}`)
+      .send({ ...validTransaction, amount: 1000 });
 
     expect(res.status).toBe(401);
   });
 
   test("enforces row level security", async () => {
-    const res = await agent.delete(
-      `/api/v1/transactions/${othersTransaction.id}`,
-    );
+    const res = await agent
+      .patch(`/api/v1/transactions/${othersTransaction.id}`)
+      .send({ ...validTransaction, amount: 1000 });
 
+    const updated = await prisma.transaction.findUnique({
+      where: { id: othersTransaction.id },
+    });
     expect(res.status).toBe(404);
+    expect(updated?.amount.toNumber()).toBe(othersTransaction.amount);
   });
 });

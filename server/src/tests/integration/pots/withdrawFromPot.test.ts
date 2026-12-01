@@ -1,8 +1,8 @@
-import { app } from "../../app.js";
-import { prisma } from "../../lib/prisma.js";
+import { app } from "../../../app.js";
+import { prisma } from "../../../lib/prisma.js";
 import request from "supertest";
 import { describe, test, beforeAll, afterAll, expect } from "vitest";
-import { hashPassword } from "../../utils/hashPassword.js";
+import { hashPassword } from "../../../utils/hashPassword.js";
 
 const password = "Withdrawfrompot123$#";
 

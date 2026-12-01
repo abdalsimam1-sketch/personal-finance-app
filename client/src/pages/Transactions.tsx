@@ -59,7 +59,7 @@ export const Transactions = () => {
           + Add transaction
         </button>
       </div>
-      <div className="bg-white  p-5 rounded flex flex-col gap-5 md:min-h-[50rem] mb-20 md:mb-0">
+      <div className="bg-white  p-5 rounded flex flex-col gap-5 md:min-h-[50rem] mb-20 md:mb-0 shadow">
         <div className="flex gap-5 items-center">
           <div className="relative flex-1 max-w-80">
             <input

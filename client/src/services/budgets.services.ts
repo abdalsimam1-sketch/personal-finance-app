@@ -15,3 +15,11 @@ export const addBudget = async (payload: BudgetFormType) => {
   );
   return response.data;
 };
+
+export const editBudget = async (payload: BudgetFormType, id: string) => {
+  const response = await api.patch<ApiResponse<{ budget: BudgetType }>>(
+    `/budgets/${id}`,
+    payload,
+  );
+  return response.data;
+};

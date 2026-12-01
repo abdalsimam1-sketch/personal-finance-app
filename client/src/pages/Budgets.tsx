@@ -5,7 +5,6 @@ import { BudgetSkeleton } from "../components/BudgetSkeleton";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { AddEditBudgetModal } from "../components/modals/AddEditBudgetModal";
 import { useState } from "react";
-import { formatCategory } from "../utils/formatCategory";
 
 export const Budgets = () => {
   const { getBudgetsQuery } = useGetBudgets();
@@ -16,6 +15,8 @@ export const Budgets = () => {
   const takenCategories = new Set(budgets?.map((item) => item.category));
   const takenColors = new Set(budgets?.map((item) => item.color));
 
+  const [selectedBudget, setSelectedBudget] = useState<BudgetType | null>(null);
+
   return (
     <div className="p-5 flex flex-col gap-5">
       <section className="flex justify-between items-center">
@@ -25,6 +26,7 @@ export const Budgets = () => {
           onClick={() => {
             setAddEditBudgetModalOpen(true);
             setMode("add");
+            setSelectedBudget(null);
           }}
         >
           + Add New Budget
@@ -52,7 +54,15 @@ export const Budgets = () => {
           ) : (
             budgets?.map((item: BudgetType) => (
               <div key={item.id}>
-                <BudgetCard budget={item} transactions={item?.transactions} />
+                <BudgetCard
+                  budget={item}
+                  transactions={item?.transactions}
+                  onEdit={() => {
+                    setMode("edit");
+                    setAddEditBudgetModalOpen(true);
+                    setSelectedBudget(item);
+                  }}
+                />
               </div>
             ))
           )}
@@ -60,6 +70,7 @@ export const Budgets = () => {
       </section>
       {addEditBudgetModalOpen && (
         <AddEditBudgetModal
+          selectedBudget={selectedBudget}
           takenColors={takenColors}
           takenCategories={takenCategories}
           mode={mode}

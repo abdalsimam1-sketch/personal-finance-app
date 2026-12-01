@@ -6,15 +6,23 @@ import type { BudgetType } from "../types/BudgetType";
 import type { TransactionType } from "../types/TransactionType";
 import { formatDate } from "../utils/formatDate";
 import { formatCategory } from "../utils/formatCategory";
+import { Actions } from "./Actions";
+import { useState } from "react";
 
 export const BudgetCard = ({
   budget,
   transactions,
+  onEdit,
 }: {
   budget: BudgetType;
   transactions: TransactionType[];
+  onEdit: () => void;
 }) => {
   const percentage = (Number(budget.spent) / Number(budget.max)) * 100;
+  const [actionsOpen, setActionsOpen] = useState(false);
+  const toggleActions = () => {
+    setActionsOpen((current) => !current);
+  };
   return (
     <div className="w-full border border-gray-300 rounded p-5 flex flex-col gap-3 bg-white">
       <section className="flex justify-between">
@@ -29,7 +37,24 @@ export const BudgetCard = ({
             {formatCategory(budget.category)}
           </h1>
         </div>
-        <img src={dots} alt="dots icon" className="w-[1rem]" />
+        <div className="relative">
+          <img
+            src={dots}
+            alt="dots icon"
+            className="w-[1rem] cursor-pointer"
+            onClick={toggleActions}
+          />
+
+          {actionsOpen && (
+            <Actions
+              feature="budget"
+              onEdit={() => {
+                onEdit();
+                setActionsOpen(false);
+              }}
+            />
+          )}
+        </div>
       </section>
       <section>
         <p className="text-captions text-gray-500">

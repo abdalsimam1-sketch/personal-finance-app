@@ -3,9 +3,10 @@ import close from "../../assets/icon-close-modal.svg";
 import { Input } from "../Input";
 import { CATEGORY, COLOR } from "../../data/categoryAndColor";
 import { useForm } from "react-hook-form";
-import type { BudgetFormType } from "../../types/BudgetType";
+import type { BudgetFormType, BudgetType } from "../../types/BudgetType";
 import { useAddBudget } from "../../hooks/budgets/useAddBudget";
 import { formatCategory } from "../../utils/formatCategory";
+import { useEditBudget } from "../../hooks/budgets/useEditBudget";
 
 export const AddEditBudgetModal = ({
   modalOpen,
@@ -13,12 +14,14 @@ export const AddEditBudgetModal = ({
   mode,
   takenCategories,
   takenColors,
+  selectedBudget,
 }: {
   modalOpen: boolean;
   closeModal: () => void;
   mode: "add" | "edit";
   takenCategories: Set<string>;
   takenColors: Set<string>;
+  selectedBudget: BudgetType | null;
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -30,26 +33,65 @@ export const AddEditBudgetModal = ({
     }
   }, [modalOpen]);
 
+  const defaultValues =
+    mode === "add"
+      ? { max: 0, color: "", category: "" }
+      : {
+          max: selectedBudget?.max,
+          color: selectedBudget?.color,
+          category: selectedBudget?.category,
+        };
+
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<BudgetFormType>();
+  } = useForm<BudgetFormType>({ defaultValues });
   const { addBudgetMutation } = useAddBudget();
+  const { editBudgetMutation } = useEditBudget();
+  if (!selectedBudget) {
+    return;
+  }
 
   const onSubmit = (budgetForm: BudgetFormType) => {
-    addBudgetMutation.mutate(budgetForm);
+    if (mode === "add") {
+      addBudgetMutation.mutate(budgetForm, {
+        onSuccess: () => {
+          closeModal();
+        },
+        onError: () => {
+          closeModal();
+        },
+      });
+    } else {
+      editBudgetMutation.mutate(
+        {
+          payload: budgetForm,
+          id: selectedBudget?.id,
+        },
+        {
+          onSuccess: () => {
+            closeModal();
+          },
+          onError: () => {
+            closeModal();
+          },
+        },
+      );
+    }
   };
 
   return (
     <dialog
       onClose={closeModal}
       ref={dialogRef}
-      className="outline-0 m-auto w-[min(95vw,500)] border border-gray-300 rounded p-5"
+      className="outline-0 m-auto w-[min(95vw,500px)] border border-gray-300 rounded p-5"
     >
       <section className="flex justify-between items-center">
-        <h1 className="text-heading">Add New Budget</h1>
+        <h1 className="text-heading">
+          {mode === "add" ? "Add New Budget" : "Edit Budget"}
+        </h1>
         <img
           src={close}
           alt="close icon"
@@ -60,8 +102,9 @@ export const AddEditBudgetModal = ({
 
       <section>
         <p className="text-gray-500 text-captions">
-          Choose a category to set a spending budget. These categories can help
-          you monitor spending.
+          {mode === "add"
+            ? "Choose a category to set a spending budget. These categories can help you monitor spending."
+            : "As your budgets change, feel free to update your spending limits."}
         </p>
       </section>
 
@@ -136,8 +179,17 @@ export const AddEditBudgetModal = ({
           </select>
         </div>
 
-        <button className="bg-gray-900 p-1  px-3 rounded text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-          {addBudgetMutation.isPending ? "Adding..." : "Add"}
+        <button
+          className="bg-gray-900 p-1  px-3 rounded text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          disabled={addBudgetMutation.isPending || editBudgetMutation.isPending}
+        >
+          {mode === "add"
+            ? addBudgetMutation.isPending
+              ? "Adding.."
+              : "Add"
+            : editBudgetMutation.isPending
+              ? "Editing..."
+              : "Edit"}
         </button>
       </form>
     </dialog>

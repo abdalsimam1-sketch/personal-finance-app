@@ -28,7 +28,7 @@ export const Login = () => {
 
   return (
     <form
-      className="w-[min(90vw,500px)] border border-gray-300 p-5 rounded flex flex-col gap-3"
+      className="w-[min(90vw,500px)] shadow p-5 rounded flex flex-col gap-3  bg-white"
       onSubmit={handleSubmit(onSubmit)}
     >
       <h1 className="text-heading">Login</h1>

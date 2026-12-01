@@ -134,3 +134,23 @@ export const editBudgetService = async (
   });
   return budget;
 };
+
+export const deleteBudgetService = async (userId: string, budgetId: string) => {
+  let budget = await prisma.budget.findFirst({
+    where: {
+      userId,
+      id: budgetId,
+    },
+  });
+  if (!budget) {
+    throw new NotFound();
+  }
+  budget = await prisma.budget.delete({
+    where: {
+      userId,
+      id: budgetId,
+    },
+  });
+
+  return budget;
+};

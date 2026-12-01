@@ -12,4 +12,5 @@ budgetsRouter.get("/", budgetsControllers.getBudgets);
 //edit budgets
 budgetsRouter.patch("/:id", budgetsControllers.editBudget);
 //delete budgets
+budgetsRouter.delete("/:id", budgetsControllers.deleteBudget);
 //summary

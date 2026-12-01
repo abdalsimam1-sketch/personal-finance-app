@@ -56,3 +56,18 @@ export const editBudget = async (req: Request, res: Response) => {
     },
   });
 };
+
+export const deleteBudget = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const budgetId = req.params.id as string;
+
+  const budget = await budgetsServices.deleteBudgetService(userId, budgetId);
+
+  res.status(200).json({
+    success: true,
+    message: "Budget deleted successfully",
+    data: {
+      budget,
+    },
+  });
+};

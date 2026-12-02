@@ -43,6 +43,10 @@ export const Pots = () => {
           <div className="col-span-full  h-[30rem] flex justify-center items-center">
             <ErrorMessage error={error || "Something went wrong"} />
           </div>
+        ) : pots?.length === 0 ? (
+          <div className="h-[30rem] flex justify-center items-center lg:col-span-2">
+            <h3 className="text-gray-500">No pots yet</h3>
+          </div>
         ) : (
           pots?.map((item: PotType) => (
             <div key={item.id}>

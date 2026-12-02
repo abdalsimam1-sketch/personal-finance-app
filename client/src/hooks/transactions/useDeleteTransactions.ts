@@ -15,6 +15,7 @@ export const useDeleteTransactions = () => {
     onSuccess: () => {
       toast.success("Transaction deleted");
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
+      queryClient.invalidateQueries({ queryKey: ["summary"] });
     },
   });
   return { deleteTransactionMutation };

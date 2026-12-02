@@ -16,6 +16,7 @@ export const useEditTransaction = () => {
       editTransaction(payload, transactionId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
+      queryClient.invalidateQueries({ queryKey: ["summary"] });
       toast.success("Transaction updated");
     },
     onError: (error) => {

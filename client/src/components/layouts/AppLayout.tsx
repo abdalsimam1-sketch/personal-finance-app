@@ -42,7 +42,7 @@ export const AppLayout = () => {
     {
       name: "Budgets",
       icon: budgets,
-      link: "",
+      link: "/budgets",
     },
     {
       name: "Recurring Bills",
@@ -58,7 +58,7 @@ export const AppLayout = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row">
+    <div className="flex flex-col lg:flex-row pb-[5rem] md:pb-[8rem] lg:pb-0">
       <Link
         className=" flex gap-2 items-center lg:hidden self-end italic underline mr-5 mb-0 mt-3 py-2"
         to="/account"
@@ -119,7 +119,7 @@ export const AppLayout = () => {
         </div>
       </div>
 
-      <div className="mobile-navbar lg:hidden bg-grey-900 p-5 fixed inset-x-0 bottom-0  rounded-t-xl flex gap-3 justify-around items-center">
+      <div className="mobile-navbar lg:hidden bg-grey-900 p-5 fixed inset-x-0 bottom-0  rounded-t-xl flex gap-3 justify-around items-center z-10 ">
         {navlinks.map((item) => (
           <Link
             key={item.name}

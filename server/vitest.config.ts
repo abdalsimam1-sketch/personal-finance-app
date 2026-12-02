@@ -4,5 +4,7 @@ export default defineConfig({
   test: {
     setupFiles: ["./src/tests/setup.ts"],
     fileParallelism: false,
+
+    exclude: ["dist/**", "node_modules/**"],
   },
 });

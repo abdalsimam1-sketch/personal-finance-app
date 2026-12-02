@@ -33,7 +33,7 @@ export const PotCard = ({
   const [mode, setMode] = useState<"add" | "withdraw">("add");
 
   return (
-    <div className="w-full border border-gray-300 rounded p-5 flex flex-col gap-3 bg-white">
+    <div className="w-full shadow rounded p-5 flex flex-col gap-3 bg-white">
       <section className="flex justify-between">
         <span className="flex gap-3 items-center">
           <div
@@ -77,7 +77,12 @@ export const PotCard = ({
       </section>
 
       <section>
-        <PercentageBar percentage={percentage} color={color} />
+        <PercentageBar
+          percentage={percentage}
+          color={color}
+          containerHeight={5}
+          innerHeight={5}
+        />
       </section>
 
       <section className="text-captions text-gray-500 flex justify-between">

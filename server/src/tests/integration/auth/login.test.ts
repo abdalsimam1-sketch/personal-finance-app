@@ -1,7 +1,7 @@
-import { app } from "../../app.js";
+import { app } from "../../../app.js";
 import request from "supertest";
-import { prisma } from "../../lib/prisma.js";
-import { hashPassword } from "../../utils/hashPassword.js";
+import { prisma } from "../../../lib/prisma.js";
+import { hashPassword } from "../../../utils/hashPassword.js";
 import { describe, test, expect, beforeEach, afterAll } from "vitest";
 
 const loginForm = {

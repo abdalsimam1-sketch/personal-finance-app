@@ -1,6 +1,6 @@
-import { app } from "../../app.js";
+import { app } from "../../../app.js";
 import request from "supertest";
-import { prisma } from "../../lib/prisma.js";
+import { prisma } from "../../../lib/prisma.js";
 import {
   describe,
   test,
@@ -9,7 +9,7 @@ import {
   beforeEach,
   afterAll,
 } from "vitest";
-import { hashPassword } from "../../utils/hashPassword.js";
+import { hashPassword } from "../../../utils/hashPassword.js";
 
 const password = "Getpot123$#";
 const validUser = {

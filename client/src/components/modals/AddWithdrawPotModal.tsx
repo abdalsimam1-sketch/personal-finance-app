@@ -125,7 +125,12 @@ export const AddWithdrawPotModal = ({
         </div>
 
         <div>
-          <PercentageBar color={selectedPot?.color} percentage={percentage} />
+          <PercentageBar
+            color={selectedPot?.color}
+            percentage={percentage}
+            containerHeight={5}
+            innerHeight={5}
+          />
         </div>
 
         <div className="flex justify-between items-center">

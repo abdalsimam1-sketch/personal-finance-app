@@ -12,6 +12,7 @@ import { AppLayout } from "./components/layouts/AppLayout";
 import { Transactions } from "./pages/Transactions";
 import { Account } from "./pages/Account";
 import { Pots } from "./pages/Pots";
+import { Budgets } from "./pages/Budgets";
 
 function App() {
   return (
@@ -52,6 +53,10 @@ function App() {
           <Route
             path="/pots"
             element={<ProtectedRoutes children={<Pots />} />}
+          ></Route>
+          <Route
+            path="/budgets"
+            element={<ProtectedRoutes children={<Budgets />} />}
           ></Route>
         </Route>
 

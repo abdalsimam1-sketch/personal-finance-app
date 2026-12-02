@@ -46,7 +46,6 @@ export const AddEditBudgetModal = ({
     register,
     handleSubmit,
     formState: { errors },
-    reset,
   } = useForm<BudgetFormType>({ defaultValues });
   const { addBudgetMutation } = useAddBudget();
   const { editBudgetMutation } = useEditBudget();

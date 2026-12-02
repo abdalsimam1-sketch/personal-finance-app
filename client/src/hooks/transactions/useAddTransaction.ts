@@ -15,6 +15,7 @@ export const useAddTransaction = () => {
     mutationFn: addTransaction,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
+      queryClient.invalidateQueries({ queryKey: ["summary"] });
       toast.success("Transaction added");
     },
     onError: (error) => {

@@ -1,0 +1,12 @@
+import { Router } from "express";
+import * as recurringBillsController from "../controllers/recurringBills.controllers.js";
+import { auth } from "../middleware/auth.middleware.js";
+
+export const recurringBillsRouter = Router();
+
+recurringBillsRouter.use(auth);
+
+//add a recurring bill
+recurringBillsRouter.post("/", recurringBillsController.addRecurringBill);
+//get recurring bills
+//delete a recurring bill

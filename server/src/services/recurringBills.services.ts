@@ -21,3 +21,101 @@ export const addRecurringBillService = async (
   });
   return bill;
 };
+
+export const getRecurringBillsService = async (
+  userId: string,
+  page: number,
+  limit: number,
+  search?: string,
+) => {
+  const skip = (page - 1) * limit;
+  const take = limit;
+
+  const where: any = { userId };
+
+  if (search) {
+    where.title = { contains: search, mode: "insensitive" };
+  }
+
+  const bills = await prisma.recurringBill.findMany({
+    where,
+    orderBy: {
+      createdAt: "desc",
+    },
+    take,
+    skip,
+  });
+
+  const count = await prisma.recurringBill.count({
+    where,
+  });
+
+  const totalPages = Math.ceil(count / take);
+
+  const total = await prisma.recurringBill.aggregate({
+    where: {
+      userId,
+    },
+    _sum: { amount: true },
+  });
+
+  const now = new Date();
+  const month = now.getMonth();
+  const year = now.getFullYear();
+  const today = now.getDate();
+
+  const startOfMonth = new Date(year, month, 1);
+  const endOfMonth = new Date(year, month + 1, 1);
+
+  const monthlyBills = await prisma.recurringBill.findMany({
+    where: {
+      userId,
+    },
+    include: {
+      transactions: {
+        where: {
+          date: { gte: startOfMonth, lt: endOfMonth },
+        },
+      },
+    },
+  });
+
+  let paid = 0;
+  let upcoming = 0;
+  let dueSoon = 0;
+
+  let paidCount = 0;
+  let upcomingCount = 0;
+  let dueSoonCount = 0;
+
+  for (const bill of monthlyBills) {
+    const amount = Number(bill.amount);
+    if (bill.transactions.length > 0) {
+      paid += amount;
+      paidCount++;
+    } else {
+      upcoming += amount;
+      upcomingCount++;
+      const daysLeft = bill.dueDay - today;
+      if (daysLeft >= 0 && daysLeft <= 5) {
+        dueSoon += amount;
+        dueSoonCount++;
+      }
+    }
+  }
+
+  const totalBills = Number(total?._sum?.amount ?? 0);
+
+  return {
+    bills,
+    count,
+    totalPages,
+    totalBills,
+    paid,
+    upcoming,
+    dueSoon,
+    paidCount,
+    upcomingCount,
+    dueSoonCount,
+  };
+};

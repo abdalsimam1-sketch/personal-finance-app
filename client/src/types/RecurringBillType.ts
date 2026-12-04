@@ -16,7 +16,7 @@ export type RecurringBillsDataType = {
   upcoming: number;
   dueSoon: number;
   paidCount: number;
-  updcomingCount: number;
+  upcomingCount: number;
   dueSoonCount: number;
 };
 
@@ -24,4 +24,11 @@ export type RecurringBillQueryParamsType = {
   page: number;
   limit: number;
   search?: string;
+};
+
+export type RecurringBillFormType = {
+  title: string;
+  dueDay: number;
+  amount: number;
+  category: string;
 };

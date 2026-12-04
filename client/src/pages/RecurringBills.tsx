@@ -9,6 +9,7 @@ import rightCaret from "../assets/icon-caret-right.svg";
 import leftCaret from "../assets/icon-caret-left.svg";
 import { RecurringBillsSkeleton } from "../components/RecurringBillsSkeleton";
 import { ErrorMessage } from "../components/ErrorMessage";
+import { AddEditRecurringBillModal } from "../components/modals/AddEditRecurringBillModal";
 
 export const RecurringBills = () => {
   const [search, setSearch] = useState("");
@@ -31,6 +32,9 @@ export const RecurringBills = () => {
   const prev = () => {
     setPage((current) => (current <= 1 ? 1 : current - 1));
   };
+
+  const [addEditModalOpen, setAddEditModalOpen] = useState(false);
+
   if (getRecurringBillsQuery?.isLoading) {
     return (
       <div className="p-5">
@@ -56,7 +60,12 @@ export const RecurringBills = () => {
     <div className="px-5 flex flex-col gap-5">
       <div className="flex items-center justify-between">
         <h1 className="text-heading">Recurring Bills</h1>
-        <button className="rounded bg-gray-900 text-white p-1 px-4 cursor-pointer">
+        <button
+          className="rounded bg-gray-900 text-white p-1 px-4 cursor-pointer"
+          onClick={() => {
+            setAddEditModalOpen(true);
+          }}
+        >
           + Add New Bill
         </button>
       </div>
@@ -81,7 +90,7 @@ export const RecurringBills = () => {
             <div className="flex justify-between items-center  border-b border-gray-300 py-3">
               <p className="text-gray-500">Total Upcoming</p>
               <p className="font-bold">
-                {data?.updcomingCount}(₦
+                {data?.upcomingCount}(₦
                 {Number(data?.upcoming).toLocaleString()})
               </p>
             </div>
@@ -118,7 +127,10 @@ export const RecurringBills = () => {
 
           <div>
             {data?.bills?.map((item) => (
-              <div className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300">
+              <div
+                className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300"
+                key={item.id}
+              >
                 <div>
                   <p className="font-bold">{item.title}</p>{" "}
                   <div className="md:hidden text-captions  text-green">
@@ -160,6 +172,14 @@ export const RecurringBills = () => {
           </div>
         </section>
       </div>
+      {addEditModalOpen && (
+        <div>
+          <AddEditRecurringBillModal
+            closeModal={() => setAddEditModalOpen(false)}
+            modalOpen={addEditModalOpen}
+          />
+        </div>
+      )}
     </div>
   );
 };

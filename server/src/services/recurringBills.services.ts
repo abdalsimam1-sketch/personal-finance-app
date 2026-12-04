@@ -33,6 +33,14 @@ export const getRecurringBillsService = async (
 
   const where: any = { userId };
 
+  const now = new Date();
+  const month = now.getMonth();
+  const year = now.getFullYear();
+  const today = now.getDate();
+
+  const startOfMonth = new Date(year, month, 1);
+  const endOfMonth = new Date(year, month + 1, 1);
+
   if (search) {
     where.title = { contains: search, mode: "insensitive" };
   }
@@ -44,6 +52,13 @@ export const getRecurringBillsService = async (
     },
     take,
     skip,
+    include: {
+      transactions: {
+        where: {
+          date: { gte: startOfMonth, lt: endOfMonth },
+        },
+      },
+    },
   });
 
   const count = await prisma.recurringBill.count({
@@ -58,14 +73,6 @@ export const getRecurringBillsService = async (
     },
     _sum: { amount: true },
   });
-
-  const now = new Date();
-  const month = now.getMonth();
-  const year = now.getFullYear();
-  const today = now.getDate();
-
-  const startOfMonth = new Date(year, month, 1);
-  const endOfMonth = new Date(year, month + 1, 1);
 
   const monthlyBills = await prisma.recurringBill.findMany({
     where: {
@@ -103,11 +110,20 @@ export const getRecurringBillsService = async (
       }
     }
   }
+  const billswithStatus = bills.map(({ transactions, ...rest }) => ({
+    ...rest,
+    status:
+      transactions.length > 0
+        ? "paid"
+        : rest.dueDay - today >= 0 && rest.dueDay - today <= 5
+          ? "dueSoon"
+          : "upcoming",
+  }));
 
   const totalBills = Number(total?._sum?.amount ?? 0);
 
   return {
-    bills,
+    bills: billswithStatus,
     count,
     totalPages,
     totalBills,

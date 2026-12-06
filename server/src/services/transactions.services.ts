@@ -1,5 +1,6 @@
 import { NotFound } from "../errors/errors.js";
 import { prisma } from "../lib/prisma.js";
+import type { CATEGORY } from "../generated/prisma/enums.js";
 
 export const addTransactionService = async (
   userId: string,
@@ -9,26 +10,33 @@ export const addTransactionService = async (
     date,
     category,
     type,
+    recurringBillId,
   }: {
     name: string;
     amount: number;
     date: Date;
-    category:
-      | "entertainment"
-      | "bills"
-      | "groceries"
-      | "dining_out"
-      | "transportation"
-      | "personal_care"
-      | "education"
-      | "lifestyle"
-      | "shopping"
-      | "general";
+    category: CATEGORY;
     type: "addition" | "withdrawal";
+    recurringBillId?: string | undefined;
   },
 ) => {
+  if (recurringBillId) {
+    const bill = await prisma.recurringBill.findFirst({
+      where: {
+        id: recurringBillId,
+        category,
+        userId,
+      },
+    });
+
+    if (!bill) {
+      throw new NotFound();
+    }
+  }
+
   const transaction = await prisma.transaction.create({
     data: {
+      recurringBillId,
       name,
       amount,
       userId,
@@ -37,6 +45,7 @@ export const addTransactionService = async (
       type,
     },
   });
+
   return transaction;
 };
 
@@ -98,24 +107,29 @@ export const editTransactionService = async (
     date,
     category,
     type,
+    recurringBillId,
   }: {
     name: string;
     amount: number;
     date: Date;
-    category:
-      | "entertainment"
-      | "bills"
-      | "groceries"
-      | "dining_out"
-      | "transportation"
-      | "personal_care"
-      | "education"
-      | "lifestyle"
-      | "shopping"
-      | "general";
+    category: CATEGORY;
+    recurringBillId?: string | undefined;
     type: "addition" | "withdrawal";
   },
 ) => {
+  if (recurringBillId) {
+    const bill = await prisma.recurringBill.findFirst({
+      where: {
+        id: recurringBillId,
+        category,
+        userId,
+      },
+    });
+
+    if (!bill) {
+      throw new NotFound();
+    }
+  }
   let transaction = await prisma.transaction.findFirst({
     where: {
       userId,
@@ -136,6 +150,7 @@ export const editTransactionService = async (
       date,
       category,
       type,
+      recurringBillId,
     },
   });
 

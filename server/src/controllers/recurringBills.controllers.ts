@@ -69,3 +69,16 @@ export const getRecurringBills = async (req: Request, res: Response) => {
     },
   });
 };
+
+export const deleteRecurringBill = async (req: Request, res: Response) => {
+  const userId = req.user!.id;
+  const id = req.params.id as string;
+
+  await recurringBillsServices.deleteRecurringBillService(userId, id);
+
+  res.status(200).json({
+    success: true,
+    message: "Bill deleted successfully",
+    data: {},
+  });
+};

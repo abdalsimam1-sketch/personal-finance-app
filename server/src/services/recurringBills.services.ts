@@ -1,3 +1,4 @@
+import { NotFound } from "../errors/errors.js";
 import type { CATEGORY } from "../generated/prisma/enums.js";
 import { prisma } from "../lib/prisma.js";
 
@@ -134,4 +135,19 @@ export const getRecurringBillsService = async (
     upcomingCount,
     dueSoonCount,
   };
+};
+
+export const deleteRecurringBillService = async (
+  userId: string,
+  recurringBillId: string,
+) => {
+  const bill = await prisma.recurringBill.deleteMany({
+    where: {
+      userId,
+      id: recurringBillId,
+    },
+  });
+  if (bill.count === 0) {
+    throw new NotFound();
+  }
 };

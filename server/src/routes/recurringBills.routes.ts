@@ -11,3 +11,7 @@ recurringBillsRouter.post("/", recurringBillsController.addRecurringBill);
 //get recurring bills
 recurringBillsRouter.get("/", recurringBillsController.getRecurringBills);
 //delete a recurring bill
+recurringBillsRouter.delete(
+  "/:id",
+  recurringBillsController.deleteRecurringBill,
+);

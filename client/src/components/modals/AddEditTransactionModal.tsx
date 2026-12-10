@@ -8,6 +8,7 @@ import { useAddTransaction } from "../../hooks/transactions/useAddTransaction";
 import { useEditTransaction } from "../../hooks/transactions/useEditTransaction";
 import { useDeleteTransactions } from "../../hooks/transactions/useDeleteTransactions";
 import { DeleteModal } from "./DeleteModal";
+import { useGetRecurringBills } from "../../hooks/recurring bills/useGetRecurringBills";
 
 export const AddEditTransactionModal = ({
   modalOpen,
@@ -29,12 +30,14 @@ export const AddEditTransactionModal = ({
           type: selectedTransaction.type,
           date: selectedTransaction.date.slice(0, 10),
           amount: selectedTransaction.amount,
+          recurringBillId: selectedTransaction.recurringBillId,
         }
       : {
           name: "",
           category: "",
           type: "",
           date: new Date().toLocaleDateString("en-CA"),
+          recurringBillId: undefined,
         };
 
   const {
@@ -47,19 +50,48 @@ export const AddEditTransactionModal = ({
   const { addTransactionMutation } = useAddTransaction();
   const { editTransactionMutation } = useEditTransaction();
   const { deleteTransactionMutation } = useDeleteTransactions();
+  const { getRecurringBillsQuery } = useGetRecurringBills({
+    page: 1,
+    limit: 10,
+  });
+
+  const recurringBills = getRecurringBillsQuery?.data?.data?.bills.map(
+    (item) => {
+      return {
+        title: item.title,
+        id: item.id,
+        category: item.category,
+      };
+    },
+  );
 
   const onSubmit = (transactionForm: TransactionType) => {
     if (mode === "add") {
-      addTransactionMutation.mutate(transactionForm, {
-        onSuccess: () => {
-          reset();
-          closeModal();
+      addTransactionMutation.mutate(
+        {
+          ...transactionForm,
+          recurringBillId:
+            transactionForm.recurringBillId === ""
+              ? undefined
+              : transactionForm.recurringBillId,
         },
-      });
+        {
+          onSuccess: () => {
+            reset();
+            closeModal();
+          },
+        },
+      );
     } else {
       editTransactionMutation.mutate(
         {
-          payload: transactionForm,
+          payload: {
+            ...transactionForm,
+            recurringBillId:
+              transactionForm.recurringBillId === ""
+                ? undefined
+                : transactionForm.recurringBillId,
+          },
           transactionId: selectedTransaction.id,
         },
         {
@@ -130,6 +162,24 @@ export const AddEditTransactionModal = ({
             ))}
           </select>
         </div>
+
+        <div className="flex flex-col ">
+          <label htmlFor="recurringbillsid">Recurring Bill</label>
+
+          <select
+            {...register("recurringBillId", {})}
+            id="recurringbillsid"
+            className={`border  p-1.5 outline-0 rounded border-gray-300 `}
+          >
+            <option value="">Choose Recurring Bill</option>
+            {recurringBills?.map((item) => (
+              <option value={item.id} key={item.id}>
+                {item.title}({item.category})
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="flex flex-col">
           <div className="flex justify-between items-center">
             <label htmlFor="types">Type</label>

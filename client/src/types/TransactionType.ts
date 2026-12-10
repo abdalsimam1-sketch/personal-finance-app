@@ -5,4 +5,5 @@ export type TransactionType = {
   amount: number;
   category: string;
   type: string;
+  recurringBillId?: string | undefined;
 };

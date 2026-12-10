@@ -13,6 +13,7 @@ import { Transactions } from "./pages/Transactions";
 import { Account } from "./pages/Account";
 import { Pots } from "./pages/Pots";
 import { Budgets } from "./pages/Budgets";
+import { RecurringBills } from "./pages/RecurringBills";
 
 function App() {
   return (
@@ -57,6 +58,11 @@ function App() {
           <Route
             path="/budgets"
             element={<ProtectedRoutes children={<Budgets />} />}
+          ></Route>
+
+          <Route
+            path="/recurring-bills"
+            element={<ProtectedRoutes children={<RecurringBills />} />}
           ></Route>
         </Route>
 

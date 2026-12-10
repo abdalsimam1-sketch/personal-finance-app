@@ -72,6 +72,7 @@ export const editTransaction = async (req: Request, res: Response) => {
       date: data.date,
       category: data.category,
       type: data.type,
+      recurringBillId: data.recurringBillId,
     },
   );
 

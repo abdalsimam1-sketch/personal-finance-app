@@ -1,5 +1,6 @@
 import { CustomError } from "../errors/errors.js";
 import type { Request, Response, NextFunction } from "express";
+import { Prisma } from "../generated/prisma/client.js";
 
 export const errorHandler = (
   error: unknown,
@@ -13,10 +14,16 @@ export const errorHandler = (
       message: error.message,
       data: {},
     });
-  } else {
-    console.error(error);
   }
 
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2002") {
+      return res
+        .status(409)
+        .json({ success: false, message: "Resource already exists", data: {} });
+    }
+  }
+  console.error(error);
   res.status(500).json({
     success: false,
     message: "Internal Server Error",

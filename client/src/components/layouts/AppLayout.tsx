@@ -47,7 +47,7 @@ export const AppLayout = () => {
     {
       name: "Recurring Bills",
       icon: recurring,
-      link: "",
+      link: "/recurring-bills",
     },
   ];
 

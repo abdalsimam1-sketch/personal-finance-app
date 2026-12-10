@@ -26,3 +26,8 @@ export const addRecurringBill = async (payload: RecurringBillFormType) => {
   );
   return response.data;
 };
+
+export const deleteRecurringBill = async (id: string) => {
+  const response = await api.delete<ApiResponse>(`/recurring-bills/${id}`);
+  return response.data;
+};

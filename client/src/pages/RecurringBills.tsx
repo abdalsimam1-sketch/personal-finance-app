@@ -11,16 +11,24 @@ import { RecurringBillsSkeleton } from "../components/RecurringBillsSkeleton";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { AddEditRecurringBillModal } from "../components/modals/AddEditRecurringBillModal";
 import { dateSuffix } from "../utils/dateSuffix";
+import { DeleteModal } from "../components/modals/DeleteModal";
+import { useDeleteRecurringBill } from "../hooks/recurring bills/useDeleteRecurringBill";
+import type { RecurringBillType } from "../types/RecurringBillType";
 
 export const RecurringBills = () => {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
+  const [selectedBill, setSelectedBill] = useState<RecurringBillType | null>(
+    null,
+  );
 
   const { getRecurringBillsQuery } = useGetRecurringBills({
     page,
     limit: 10,
     search,
   });
+  const { deleteRecurringBillMutation } = useDeleteRecurringBill();
 
   const data = getRecurringBillsQuery.data?.data;
 
@@ -36,7 +44,10 @@ export const RecurringBills = () => {
 
   const [addEditModalOpen, setAddEditModalOpen] = useState(false);
 
-  if (getRecurringBillsQuery?.isLoading) {
+  if (
+    getRecurringBillsQuery?.isLoading ||
+    deleteRecurringBillMutation.isPending
+  ) {
     return (
       <div className="p-5">
         <RecurringBillsSkeleton />
@@ -130,8 +141,12 @@ export const RecurringBills = () => {
             {(data?.bills?.length ?? 0) > 0 ? (
               data?.bills?.map((item) => (
                 <div
-                  className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300"
+                  className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300 cursor-pointer"
                   key={item.id}
+                  onClick={() => {
+                    setDeleteModalOpen(true);
+                    setSelectedBill(item);
+                  }}
                 >
                   <div>
                     <p className="font-bold">{item.title}</p>{" "}
@@ -197,6 +212,24 @@ export const RecurringBills = () => {
             modalOpen={addEditModalOpen}
           />
         </div>
+      )}
+      {deleteModalOpen && (
+        <DeleteModal
+          feature="recurring bill"
+          deleteModalOpen={deleteModalOpen}
+          closeDeleteModal={() => setDeleteModalOpen(false)}
+          deleteFunction={() => {
+            if (!selectedBill) {
+              return;
+            }
+            deleteRecurringBillMutation.mutate(selectedBill?.id, {
+              onSuccess: () => {
+                setDeleteModalOpen(false);
+              },
+            });
+          }}
+          buttonDisabled={deleteRecurringBillMutation.isPending}
+        />
       )}
     </div>
   );

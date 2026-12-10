@@ -10,6 +10,7 @@ import leftCaret from "../assets/icon-caret-left.svg";
 import { RecurringBillsSkeleton } from "../components/RecurringBillsSkeleton";
 import { ErrorMessage } from "../components/ErrorMessage";
 import { AddEditRecurringBillModal } from "../components/modals/AddEditRecurringBillModal";
+import { dateSuffix } from "../utils/dateSuffix";
 
 export const RecurringBills = () => {
   const [search, setSearch] = useState("");
@@ -126,50 +127,67 @@ export const RecurringBills = () => {
           </div>
 
           <div>
-            {data?.bills?.map((item) => (
-              <div
-                className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300"
-                key={item.id}
-              >
-                <div>
-                  <p className="font-bold">{item.title}</p>{" "}
-                  <div className="md:hidden text-captions  text-green">
-                    <p className="">Monthly - {item.dueDay}</p>
+            {(data?.bills?.length ?? 0) > 0 ? (
+              data?.bills?.map((item) => (
+                <div
+                  className="flex  items-center justify-between md:grid md:grid-cols-[1fr_1fr_auto] p-3 border-b border-gray-300"
+                  key={item.id}
+                >
+                  <div>
+                    <p className="font-bold">{item.title}</p>{" "}
+                    <div className="md:hidden text-captions  text-green flex gap-3">
+                      <p>
+                        Monthly - {item.dueDay}
+                        {dateSuffix(item.dueDay)}
+                      </p>
+                      {item.status !== "upcoming" && (
+                        <img src={item.status === "paid" ? paid : due} alt="" />
+                      )}
+                    </div>
+                  </div>
+                  <div className="hidden md:flex text-captions text-green  gap-3">
+                    <p>
+                      Monthly - {item.dueDay}
+                      {dateSuffix(item.dueDay)}
+                    </p>
                     {item.status !== "upcoming" && (
                       <img src={item.status === "paid" ? paid : due} alt="" />
                     )}
                   </div>
+                  <p className="font-bold">
+                    ₦{Number(item.amount).toLocaleString()}
+                  </p>
                 </div>
-                <div className="hidden md:flex text-captions text-green">
-                  <p>Monthly - {item.dueDay}</p>
-                  {item.status !== "upcoming" && (
-                    <img src={item.status === "paid" ? paid : due} alt="" />
-                  )}
-                </div>
-                <p className="font-bold">
-                  ₦{Number(item.amount).toLocaleString()}
+              ))
+            ) : (
+              <div className="flex justify-center items-center min-h-[25rem]">
+                <p className="text-captions text-gray-500">
+                  {" "}
+                  No recurring bills found
                 </p>
               </div>
-            ))}
+            )}
           </div>
 
-          <div className="flex gap-5 mt-auto self-end text-captions">
-            <img
-              src={leftCaret}
-              alt="rigth "
-              className="caret cursor-pointer w-[0.5rem]"
-              onClick={next}
-            />
-            <span>
-              Page {page} of {data?.totalPages}
-            </span>
-            <img
-              src={rightCaret}
-              alt="left caret "
-              className="caret cursor-pointer w-[0.5rem]"
-              onClick={prev}
-            />
-          </div>
+          {(data?.bills?.length ?? 0) > 0 && (
+            <div className="flex gap-5 mt-auto self-end text-captions">
+              <img
+                src={leftCaret}
+                alt="left caret"
+                className="caret cursor-pointer w-[0.5rem]"
+                onClick={prev}
+              />
+              <span>
+                Page {page} of {data?.totalPages}
+              </span>
+              <img
+                src={rightCaret}
+                alt="rigth caret"
+                className="caret cursor-pointer w-[0.5rem]"
+                onClick={next}
+              />
+            </div>
+          )}
         </section>
       </div>
       {addEditModalOpen && (

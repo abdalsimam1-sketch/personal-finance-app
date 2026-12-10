@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getRecurringBills } from "../../services/recurringBills.services";
 import type {
   RecurringBillQueryParamsType,
@@ -14,6 +14,7 @@ export const useGetRecurringBills = (params: RecurringBillQueryParamsType) => {
   >({
     queryKey: ["recurring-bills", params],
     queryFn: () => getRecurringBills(params),
+    placeholderData: keepPreviousData,
   });
   return { getRecurringBillsQuery };
 };

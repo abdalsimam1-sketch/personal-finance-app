@@ -15,6 +15,7 @@ import { transactionsRouter } from "./routes/transactions.routes.js";
 import { potsRouter } from "./routes/pots.routes.js";
 import { budgetsRouter } from "./routes/budgets.routes.js";
 import { recurringBillsRouter } from "./routes/recurringBills.routes.js";
+import { overviewRouter } from "./routes/overview.routes.js";
 
 export const app = express();
 app.set("trust proxy", 1);
@@ -53,6 +54,7 @@ app.use("/api/v1/transactions", transactionsRouter);
 app.use("/api/v1/pots", potsRouter);
 app.use("/api/v1/budgets", budgetsRouter);
 app.use("/api/v1/recurring-bills", recurringBillsRouter);
+app.use("/api/v1/overview", overviewRouter);
 
 app.all("*splat", notFound);
 
